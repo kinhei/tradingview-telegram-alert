@@ -1,0 +1,21 @@
+[Unit]
+Description=TradingView to Telegram Alert Service
+After=network.target
+
+[Service]
+Type=notify
+User=YOUR_USERNAME
+Group=YOUR_GROUP
+WorkingDirectory=/path/to/tradingview_telegram_alert
+Environment="PATH=/path/to/tradingview_telegram_alert/venv/bin"
+Environment="ENVIRONMENT=production"
+ExecStart=/path/to/tradingview_telegram_alert/venv/bin/gunicorn -c gunicorn_config.py "app:create_app()"
+ExecReload=/bin/kill -s HUP $MAINPID
+KillMode=mixed
+TimeoutStopSec=5
+PrivateTmp=true
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
